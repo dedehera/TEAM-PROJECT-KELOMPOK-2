@@ -1,5 +1,4 @@
 # PROYEK TIM KELOMPOK 2
 
-# Anggota Kelompok
-
+Anggota Kelompok
 - Dede Hera Rizqia Iswara - 10224103
