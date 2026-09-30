@@ -1,1 +1,4 @@
 # PROYEK TIM KELOMPOK 2
+
+Nama: Muh.Yusuf Purnomo
+NIM: 10224023
