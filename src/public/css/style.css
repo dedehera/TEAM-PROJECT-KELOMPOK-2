@@ -1,0 +1,89 @@
+:root {
+  --biru: #0b6be6; --biru-tua: #134790; --biru-muda: #d4e4fb;
+  --bg: #eef3fc; --kartu: #ffffff; --teks: #111827;
+  --teks-pudar: #6b7280; --garis: #cfd4dc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--teks); }
+a { color: inherit; text-decoration: none; }
+
+/* Tombol dan notifikasi */
+.btn { background: var(--biru); color: #fff; border: 0; padding: 12px 18px; border-radius: 4px; font-weight: 700; cursor: pointer; font-size: 15px; }
+.btn-penuh { width: 100%; }
+.alert { padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 14px; }
+.alert-ok { background: #dcfce7; color: #166534; }
+.alert-error { background: #fee2e2; color: #991b1b; }
+
+/* Halaman login / daftar */
+.auth { display: flex; min-height: 100vh; }
+
+.auth-kiri {
+  width: 40%; background: var(--biru-tua); color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px; position: relative;
+}
+.auth-kiri::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 6px;
+  background: linear-gradient(to right, #6b86b8, #dfe7f5);
+}
+.auth-logo { width: 130px; margin-bottom: 14px; }
+.auth-kiri h2 { margin: 0 0 24px; font-size: 26px; }
+.auth-kiri p { margin: 0 0 30px; font-size: 17px; line-height: 1.5; }
+.auth-laptop { width: 240px; max-width: 80%; }
+
+.auth-kanan {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 24px; position: relative; overflow: hidden; background: #eef3fc;
+}
+.auth-kanan::before {
+  content: ''; position: absolute; width: 760px; height: 760px; border-radius: 50%;
+  background: #d4e4fb; left: -180px; top: 50%; transform: translateY(-50%);
+}
+.auth-kanan::after {
+  content: ''; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+  background: #428ef0; right: -130px; bottom: -150px;
+}
+
+.auth-kartu {
+  position: relative; z-index: 1; background: var(--kartu);
+  width: 100%; max-width: 410px; padding: 28px 30px 30px;
+  border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+.auth-kartu h1 { text-align: center; margin: 0; font-size: 28px; }
+.sub { text-align: center; font-size: 14px; color: var(--teks); margin: 2px 0 0; }
+
+.tab { display: flex; margin: 18px 0 16px; }
+.tab a { flex: 1; text-align: center; padding: 8px; background: var(--biru-muda); color: var(--biru); font-weight: 700; }
+.tab a.aktif { background: var(--biru); color: #fff; }
+
+/* Input biasa (dipakai halaman daftar) */
+input[type=text], input[type=email], input[type=password] {
+  width: 100%; padding: 11px 12px; margin: 0 0 14px; border: 1px solid var(--garis);
+  border-radius: 4px; background: #fff; color: var(--teks); font: inherit; font-size: 14px;
+}
+
+/* Input dengan ikon (dipakai halaman login) */
+.input-ikon { position: relative; margin-bottom: 14px; }
+.input-ikon svg { position: absolute; left: 12px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); }
+.input-ikon input[type=text],
+.input-ikon input[type=email],
+.input-ikon input[type=password] {
+  padding: 11px 12px 11px 44px;
+  margin: 0;
+}
+input::placeholder { color: #b6bcc6; }
+input:focus { outline: 2px solid var(--biru-muda); border-color: var(--biru); }
+
+/* Ingat saya dan lupa password */
+.baris { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 12px; }
+.cek { display: flex; align-items: center; gap: 6px; }
+.cek input { width: auto; margin: 0; }
+.lupa { color: var(--biru); }
+
+/* Login dengan Google */
+.atau { text-align: center; font-size: 12px; margin: 22px 0 10px; }
+.btn-google { display: block; margin: 0 auto; background: none; border: 0; cursor: pointer; padding: 0; }
+
+@media (max-width: 768px) {
+  .auth-kiri { display: none; }
+}
