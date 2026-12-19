@@ -1,2 +1,13 @@
--- Skema database akan diisi lengkap
-SELECT 1;
+USE uas_db;
+SET NAMES utf8mb4;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  no_hp VARCHAR(20),
+  alamat VARCHAR(255),
+  role ENUM('pelanggan','admin') NOT NULL DEFAULT 'pelanggan',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
