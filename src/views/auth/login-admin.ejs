@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Admin | Laptop Service</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth">
+  <div class="auth-kiri">
+    <svg class="auth-logo" viewBox="0 0 64 56" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="3" width="44" height="34" rx="4"/>
+      <circle cx="32" cy="20" r="8"/>
+      <path d="M2 43h60"/>
+    </svg>
+    <h2>Laptop Service</h2>
+    <p>Solusi terbaik untuk<br>Laptop Anda</p>
+    <img class="auth-laptop" src="/img/laptop.png" alt="" onerror="this.style.display='none'">
+  </div>
+
+  <div class="auth-kanan">
+    <div class="auth-kartu">
+      <h1>Login Admin</h1>
+      <p class="sub">Masuk ke panel administrasi</p>
+
+      <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+      <form method="POST" action="/admin/login" style="margin-top:18px">
+        <div class="input-ikon">
+          <svg viewBox="0 0 24 24" fill="#9ca3af"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z"/></svg>
+          <input type="text" name="email" placeholder="Email atau Username" value="<%= email %>" required>
+        </div>
+        <div class="input-ikon">
+          <svg viewBox="0 0 24 24" fill="#9ca3af"><path d="M6 10V8a6 6 0 1 1 12 0v2h1.5A1.5 1.5 0 0 1 21 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20.5v-9A1.5 1.5 0 0 1 4.5 10zm2.5 0h7V8a3.5 3.5 0 1 0-7 0z"/></svg>
+          <input type="password" name="password" placeholder="Password" required>
+        </div>
+        <button class="btn btn-penuh" type="submit">Login</button>
+      </form>
+
+      <div class="info-admin">Akses terbatas untuk admin yang berwenang.</div>
+    </div>
+  </div>
+</div>
+<script src="/js/lihat-password.js"></script>
+</body>
+</html>

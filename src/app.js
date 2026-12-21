@@ -23,6 +23,13 @@ app.use((req, res, next) => {
   next();
 });
 
+// Notifikasi sekali tampil
+app.use((req, res, next) => {
+  res.locals.pesan = req.session.pesan || null;
+  delete req.session.pesan;
+  next();
+});
+
 // Semua route didaftarkan di sini (JANGAN diedit anggota lain)
 app.use('/', require('./routes/publik'));
 app.use('/', require('./routes/auth'));
@@ -30,6 +37,7 @@ app.use('/pelanggan', require('./routes/pengaturan'));
 app.use('/layanan', require('./routes/layanan'));
 app.use('/pesanan', require('./routes/pesanan'));
 app.use('/pembayaran', require('./routes/pembayaran'));
+app.use('/admin', require('./routes/pengaturan'));
 app.use('/admin', require('./routes/admin'));
 
 const PORT = process.env.PORT || 3000;

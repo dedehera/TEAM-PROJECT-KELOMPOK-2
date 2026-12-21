@@ -44,6 +44,26 @@ exports.prosesDaftar = async (req, res) => {
   }
 };
 
+exports.formLoginAdmin = (req, res) => {
+  res.render('auth/login-admin', { error: null, email: '' });
+};
+
+exports.prosesLoginAdmin = async (req, res) => {
+  const email = (req.body.email || '').trim();
+  const password = req.body.password || '';
+  try {
+    const u = await User.cariEmail(email);
+    if (!u || u.role !== 'admin' || !(await bcrypt.compare(password, u.password))) {
+      return res.render('auth/login-admin', { error: 'Email atau password salah', email });
+    }
+    req.session.user = { id: u.id, nama: u.nama, email: u.email, role: u.role };
+    res.redirect('/admin/dashboard');
+  } catch (err) {
+    console.error(err);
+    res.render('auth/login-admin', { error: 'Terjadi kesalahan server', email });
+  }
+};
+
 exports.logout = (req, res) => {
   req.session.destroy(() => res.redirect('/login'));
 };

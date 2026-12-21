@@ -1,0 +1,89 @@
+<%- include('../partials/head', { title: 'Pengaturan' }) %>
+<div class="app">
+  <%- include('../partials/sidebar-pelanggan', { aktif: 'pengaturan' }) %>
+  <main class="konten">
+    <header class="topbar"><h1>Pengaturan</h1></header>
+    <section class="isi isi-lebar">
+      <p class="petunjuk">Lihat dan Edit Profil anda disini</p>
+      <%- include('../partials/pesan') %>
+
+      <div class="label-kecil">Mode Tampilan</div>
+      <div class="tema-pilih">
+        <button type="button" class="kartu-tema terang" data-tema-pilih="light">
+          <span class="ikon-tema">☀</span>
+          <span><b>Light Mode</b><small>Tampilan Terang</small></span>
+          <i class="titik"></i>
+        </button>
+        <button type="button" class="kartu-tema gelap" data-tema-pilih="dark">
+          <span class="ikon-tema">☾</span>
+          <span><b>Dark Mode</b><small>Tampilan Gelap</small></span>
+          <i class="titik"></i>
+        </button>
+      </div>
+
+      <!-- Kartu profil -->
+      <div class="kartu-profil">
+        <div class="avatar besar"><%= profil.nama.charAt(0).toUpperCase() %></div>
+        <div class="profil-nama"><strong><%= profil.nama %></strong><small>Pelanggan</small></div>
+        <button type="button" class="btn btn-edit" id="btnEdit">Edit</button>
+      </div>
+
+      <!-- Tampilan baca -->
+      <div id="tampilBaca" class="daftar-info">
+        <div class="baris-info"><span>No Handphone</span><span><%= profil.no_hp || '-' %></span></div>
+        <div class="baris-info"><span>Email</span><span><%= profil.email %></span></div>
+        <div class="baris-info"><span>Alamat</span><span><%= profil.alamat || '-' %></span></div>
+        <div class="baris-info"><span>Password</span><span>********</span></div>
+      </div>
+
+      <!-- Form edit (tersembunyi sampai tombol Edit diklik) -->
+      <div id="formEdit" class="form-edit" hidden>
+        <form method="POST" action="/pelanggan/pengaturan/profil">
+          <label>Nama</label>
+          <input type="text" name="nama" value="<%= profil.nama %>" required>
+          <label>No Handphone</label>
+          <input type="text" name="no_hp" value="<%= profil.no_hp || '' %>">
+          <label>Alamat</label>
+          <input type="text" name="alamat" value="<%= profil.alamat || '' %>">
+          <button class="btn" type="submit">Simpan Profil</button>
+        </form>
+
+        <hr>
+
+        <form method="POST" action="/pelanggan/pengaturan/password">
+          <label>Password Lama</label>
+          <input type="password" name="lama" required>
+          <label>Password Baru</label>
+          <input type="password" name="baru" required>
+          <label>Konfirmasi Password Baru</label>
+          <input type="password" name="konfirmasi" required>
+          <button class="btn" type="submit">Ubah Password</button>
+        </form>
+
+        <button type="button" class="btn btn-batal" id="btnBatal">Batal</button>
+      </div>
+
+      <h3 class="judul-kontak">Kontak Toko</h3>
+      <div class="kontak-toko">
+        Alamat : Tasikmalaya - Jawa Barat<br>
+        Telepon : 0812-3456-7890<br>
+        Email : computer.123@gmail.com
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  var baca = document.getElementById('tampilBaca');
+  var form = document.getElementById('formEdit');
+  var btnEdit = document.getElementById('btnEdit');
+  function buka(b) {
+    form.hidden = !b;
+    baca.hidden = b;
+    btnEdit.hidden = b;
+  }
+  btnEdit.addEventListener('click', function () { buka(true); });
+  document.getElementById('btnBatal').addEventListener('click', function () { buka(false); });
+</script>
+<script src="/js/lihat-password.js"></script>
+<%- include('../partials/footer') %>
