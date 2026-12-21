@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset Password | Laptop Service</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth">
+  <div class="auth-kiri">
+    <svg class="auth-logo" viewBox="0 0 64 56" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="3" width="44" height="34" rx="4"/><circle cx="32" cy="20" r="8"/><path d="M2 43h60"/>
+    </svg>
+    <h2>Laptop Service</h2>
+    <p>Solusi terbaik untuk<br>Laptop Anda</p>
+  </div>
+  <div class="auth-kanan">
+    <div class="auth-kartu">
+      <h1>Reset Password</h1>
+      <p class="sub">Buat password baru</p>
+      <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <% if (valid) { %>
+      <form method="POST" action="/reset/<%= token %>" style="margin-top:18px">
+        <input type="password" name="baru" placeholder="Password baru" required>
+        <input type="password" name="konfirmasi" placeholder="Konfirmasi password baru" required>
+        <button class="btn btn-penuh" type="submit">Simpan Password</button>
+      </form>
+      <% } %>
+      <p class="atau"><a class="lupa" href="/login">Kembali ke Login</a></p>
+    </div>
+  </div>
+</div>
+<script src="/js/lihat-password.js"></script>
+</body>
+</html>

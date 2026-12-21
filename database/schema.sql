@@ -52,6 +52,14 @@ CREATE TABLE IF NOT EXISTS payments (
   FOREIGN KEY (order_id) REFERENCES orders(id)
 );
 
+CREATE TABLE IF NOT EXISTS reset_password (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  token VARCHAR(64) NOT NULL UNIQUE,
+  kadaluarsa DATETIME NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 INSERT INTO services (nama_layanan, harga) VALUES
  ('Upgrade RAM',150000),('Ganti SSD',200000),('Ganti Baterai',250000),
  ('Installasi',100000),('Perbaikan Hardware',150000),('Pembersihan Laptop',250000),

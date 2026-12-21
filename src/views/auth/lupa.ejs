@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lupa Password | Laptop Service</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth">
+  <div class="auth-kiri">
+    <svg class="auth-logo" viewBox="0 0 64 56" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="3" width="44" height="34" rx="4"/><circle cx="32" cy="20" r="8"/><path d="M2 43h60"/>
+    </svg>
+    <h2>Laptop Service</h2>
+    <p>Solusi terbaik untuk<br>Laptop Anda</p>
+    <img class="auth-laptop" src="/img/laptop.png" alt="" onerror="this.style.display='none'">
+  </div>
+  <div class="auth-kanan">
+    <div class="auth-kartu">
+      <h1>Lupa Password</h1>
+      <p class="sub">Masukkan email akun Anda</p>
+      <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <% if (link) { %>
+        <div class="alert alert-ok">Link reset dibuat (berlaku 15 menit):<br><a href="<%= link %>" style="word-break:break-all;text-decoration:underline"><%= link %></a></div>
+      <% } %>
+      <form method="POST" action="/lupa-password" style="margin-top:18px">
+        <input type="email" name="email" placeholder="Email" required>
+        <button class="btn btn-penuh" type="submit">Buat Link Reset</button>
+      </form>
+      <p class="atau"><a class="lupa" href="/login">Kembali ke Login</a></p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

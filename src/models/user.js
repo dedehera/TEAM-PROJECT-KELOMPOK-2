@@ -18,3 +18,26 @@ exports.ubahProfil = (id, nama, no_hp, alamat) =>
 
 exports.ubahPassword = (id, hash) =>
   db.query('UPDATE users SET password = ? WHERE id = ?', [hash, id]);
+
+const crypto = require('crypto');
+
+exports.buatTokenReset = async (userId) => {
+  const token = crypto.randomBytes(24).toString('hex');
+  await db.query('DELETE FROM reset_password WHERE user_id = ?', [userId]);
+  await db.query(
+    'INSERT INTO reset_password (user_id, token, kadaluarsa) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 15 MINUTE))',
+    [userId, token]
+  );
+  return token;
+};
+
+exports.cariToken = async (token) => {
+  const [r] = await db.query(
+    'SELECT * FROM reset_password WHERE token = ? AND kadaluarsa > NOW()',
+    [token]
+  );
+  return r[0];
+};
+
+exports.hapusToken = (token) =>
+  db.query('DELETE FROM reset_password WHERE token = ?', [token]);

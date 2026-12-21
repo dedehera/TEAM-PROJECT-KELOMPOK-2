@@ -9,5 +9,9 @@ router.post('/daftar', ctrl.prosesDaftar);
 router.get('/admin/login', ctrl.formLoginAdmin);
 router.post('/admin/login', ctrl.prosesLoginAdmin);
 router.get('/logout', ctrl.logout);
+router.get('/lupa-password', ctrl.formLupa);
+router.post('/lupa-password', ctrl.prosesLupa);
+router.get('/reset/:token', ctrl.formReset);
+router.post('/reset/:token', ctrl.prosesReset);
 
 module.exports = router;
