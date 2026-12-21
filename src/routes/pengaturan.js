@@ -11,4 +11,8 @@ router.get('/pengaturan', cek, ctrl.tampil);
 router.post('/pengaturan/profil', cek, ctrl.simpanProfil);
 router.post('/pengaturan/password', cek, ctrl.ubahPassword);
 
+router.get('/dashboard', cek, (req, res) => {
+  res.redirect(req.baseUrl + '/pengaturan');
+});
+
 module.exports = router;
