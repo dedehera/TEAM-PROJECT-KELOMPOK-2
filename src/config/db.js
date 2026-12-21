@@ -6,7 +6,8 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD || 'root',
   database: process.env.DB_NAME || 'uas_db',
   waitForConnections: true,
-  connectionLimit: 10
+  connectionLimit: 10,
+  allowPublicKeyRetrieval: true
 });
 
 module.exports = pool;

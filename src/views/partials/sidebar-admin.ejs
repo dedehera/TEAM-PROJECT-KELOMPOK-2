@@ -1,0 +1,17 @@
+<% const a = typeof aktif !== 'undefined' ? aktif : ''; %>
+<aside class="sidebar">
+  <div class="sidebar-profil">
+    <div class="avatar"><%= user.nama.charAt(0).toUpperCase() %></div>
+    <div><strong><%= user.nama %></strong><small>Admin</small></div>
+  </div>
+  <nav>
+    <a href="/admin/dashboard" class="<%= a === 'dashboard' ? 'aktif' : '' %>">Dashboard</a>
+    <a href="/admin/pesanan" class="<%= a === 'pesanan' ? 'aktif' : '' %>">Pesanan</a>
+    <a href="/admin/layanan" class="<%= a === 'layanan' ? 'aktif' : '' %>">Layanan</a>
+    <a href="/admin/pelanggan" class="<%= a === 'pelanggan' ? 'aktif' : '' %>">Pelanggan</a>
+    <a href="/admin/teknisi" class="<%= a === 'teknisi' ? 'aktif' : '' %>">Teknisi</a>
+    <a href="/admin/pembayaran" class="<%= a === 'pembayaran' ? 'aktif' : '' %>">Pembayaran</a>
+    <a href="/admin/pengaturan" class="<%= a === 'pengaturan' ? 'aktif' : '' %>">Pengaturan</a>
+  </nav>
+  <a href="/logout" class="btn-keluar">Keluar</a>
+</aside>

@@ -1,0 +1,42 @@
+<%- include('pesan') %>
+
+<h3>Mode Tampilan</h3>
+<div class="tema-pilih">
+  <button type="button" class="kartu-tema" data-tema-pilih="light">☀️ Light Mode<small>Tampilan Terang</small></button>
+  <button type="button" class="kartu-tema gelap" data-tema-pilih="dark">🌙 Dark Mode<small>Tampilan Gelap</small></button>
+</div>
+
+<div class="kartu">
+  <h3>Profil</h3>
+  <form method="POST" action="<%= base %>/pengaturan/profil">
+    <label>Nama</label>
+    <input type="text" name="nama" value="<%= profil.nama %>" required>
+    <label>Email</label>
+    <input type="text" value="<%= profil.email %>" disabled>
+    <label>No Handphone</label>
+    <input type="text" name="no_hp" value="<%= profil.no_hp || '' %>">
+    <label>Alamat</label>
+    <input type="text" name="alamat" value="<%= profil.alamat || '' %>">
+    <button class="btn" type="submit">Simpan Profil</button>
+  </form>
+</div>
+
+<div class="kartu">
+  <h3>Ubah Password</h3>
+  <form method="POST" action="<%= base %>/pengaturan/password">
+    <label>Password Lama</label>
+    <input type="password" name="lama" required>
+    <label>Password Baru</label>
+    <input type="password" name="baru" required>
+    <label>Konfirmasi Password Baru</label>
+    <input type="password" name="konfirmasi" required>
+    <button class="btn" type="submit">Ubah Password</button>
+  </form>
+</div>
+
+<% if (base === '/pelanggan') { %>
+<div class="kartu">
+  <h3>Kontak Toko</h3>
+  <p>Alamat : Tasikmalaya - Jawa Barat<br>Telepon : 0812-3456-7890<br>Email : computer.123@gmail.com</p>
+</div>
+<% } %>

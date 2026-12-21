@@ -1,0 +1,12 @@
+<% if (typeof pesan !== 'undefined' && pesan) { %>
+  <div class="alert alert-<%= pesan.tipe %> alert-otomatis"><%= pesan.teks %></div>
+  <script>
+    (function () {
+      var el = document.currentScript.previousElementSibling;
+      setTimeout(function () {
+        el.classList.add('alert-hilang');
+        setTimeout(function () { el.remove(); }, 400);
+      }, 3000);
+    })();
+  </script>
+<% } %>

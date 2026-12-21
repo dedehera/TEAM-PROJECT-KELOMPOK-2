@@ -1,0 +1,85 @@
+<%- include('../partials/head', { title: 'Pengaturan Admin' }) %>
+<div class="app">
+  <%- include('../partials/sidebar-admin', { aktif: 'pengaturan' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Pengaturan Admin</h1></header>
+    <section class="isi isi-lebar">
+      <p class="petunjuk">Kelola preferensi dan pengaturan sistem</p>
+      <%- include('../partials/pesan') %>
+
+      <div class="kartu-admin">
+        <div class="label-kecil">Mode Tampilan</div>
+        <div class="tema-pilih">
+          <button type="button" class="kartu-tema terang" data-tema-pilih="light">
+            <span class="ikon-tema">☀</span>
+            <span><b>Light Mode</b><small>Tampilan Terang</small></span>
+            <i class="titik"></i>
+          </button>
+          <button type="button" class="kartu-tema gelap" data-tema-pilih="dark">
+            <span class="ikon-tema">☾</span>
+            <span><b>Dark Mode</b><small>Tampilan Gelap</small></span>
+            <i class="titik"></i>
+          </button>
+        </div>
+
+        <div class="dua-kolom">
+          <div class="kotak">
+            <h4>Profil Admin</h4>
+            <small>Informasi akun administrator</small>
+            <div class="profil-mini">
+              <div class="avatar besar"><%= profil.nama.charAt(0).toUpperCase() %></div>
+              <div><strong><%= profil.nama %></strong><br><small><%= profil.email %></small></div>
+            </div>
+          </div>
+
+          <div class="kotak tengah">
+            <h4>Ubah Password</h4>
+            <small>Ganti password akun Anda</small>
+            <div class="gembok-besar">
+              <svg viewBox="0 0 24 24" width="44" height="44" fill="#0b6be6"><path d="M6 10V8a6 6 0 1 1 12 0v2h1.5A1.5 1.5 0 0 1 21 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20.5v-9A1.5 1.5 0 0 1 4.5 10zm2.5 0h7V8a3.5 3.5 0 1 0-7 0z"/></svg>
+            </div>
+            <button type="button" class="btn btn-penuh" id="btnBukaPassword">🔒 Ubah Password</button>
+          </div>
+        </div>
+
+        <div class="kotak">
+          <h4>Informasi Sistem</h4>
+          <small>Informasi mengenai sistem aplikasi</small>
+          <div class="tiga-info">
+            <div class="info-kecil"><span class="ikon-info">▦</span><div><b>Nama Sistem</b><span>Laptop Service</span></div></div>
+            <div class="info-kecil"><span class="ikon-info">▣</span><div><b>Versi Aplikasi</b><span>1.0.0</span></div></div>
+            <div class="info-kecil"><span class="ikon-info">▤</span><div><b>Terakhir Diperbarui</b><span><%= new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) %></span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Pop-up ubah password -->
+<div class="modal" id="modalPassword" hidden>
+  <div class="modal-isi">
+    <h3>Ubah Password</h3>
+    <form method="POST" action="/admin/pengaturan/password">
+      <label>Password Lama</label>
+      <input type="password" name="lama" required>
+      <label>Password Baru</label>
+      <input type="password" name="baru" required>
+      <label>Konfirmasi Password Baru</label>
+      <input type="password" name="konfirmasi" required>
+      <div class="modal-aksi">
+        <button type="button" class="btn btn-batal" id="btnTutupPassword">Batal</button>
+        <button type="submit" class="btn">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/lihat-password.js"></script>
+<script>
+  var modal = document.getElementById('modalPassword');
+  document.getElementById('btnBukaPassword').addEventListener('click', function () { modal.hidden = false; });
+  document.getElementById('btnTutupPassword').addEventListener('click', function () { modal.hidden = true; });
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+</script>
+<%- include('../partials/footer') %>
