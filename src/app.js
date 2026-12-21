@@ -39,6 +39,9 @@ app.use('/pesanan', require('./routes/pesanan'));
 app.use('/pembayaran', require('./routes/pembayaran'));
 app.use('/admin', require('./routes/pengaturan'));
 app.use('/admin', require('./routes/admin'));
+app.use((req, res) => {
+  res.status(404).render('404');
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Server jalan di port ${PORT}`));

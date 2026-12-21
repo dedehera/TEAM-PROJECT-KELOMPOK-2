@@ -2,7 +2,9 @@ const bcrypt = require('bcrypt');
 const User = require('../models/user');
 
 exports.formLogin = (req, res) => {
-  if (req.session.user) return res.redirect('/pelanggan/dashboard');
+  if (req.session.user) {
+    return res.redirect(req.session.user.role === 'admin' ? '/admin/dashboard' : '/pelanggan/dashboard');
+  }
   res.render('auth/login', { error: null, email: '', sukses: req.query.daftar === 'ok' });
 };
 
