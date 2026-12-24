@@ -1,0 +1,47 @@
+<%- include('../partials/head', { title: 'Detail Pesanan', css: ['pesanan.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-admin', { aktif: 'pesanan' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Kelola Pesanan</h1></header>
+    <section class="isi isi-lebar">
+      <div class="baris-judul"><h3>Detail Pesanan</h3><a class="btn btn-mini" href="/admin/pesanan">Kembali</a></div>
+      <%- include('../partials/pesan') %>
+
+      <div class="kartu-admin">
+        <h4>Informasi Pesanan</h4>
+        <div class="info-pesanan">
+          <div><span>No. Pesanan</span><b>: #<%= pesanan.no_pesanan %></b></div>
+          <div><span>Nama Pelanggan</span><b>: <%= pesanan.nama_pelanggan %></b></div>
+          <div><span>Layanan</span><b>: <%= pesanan.nama_layanan %></b></div>
+          <div><span>Merk Laptop</span><b>: <%= pesanan.merk_laptop %></b></div>
+          <div><span>Deskripsi</span><b>: <%= pesanan.deskripsi %></b></div>
+          <div><span>Tanggal</span><b>: <%= new Date(pesanan.tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) %></b></div>
+          <div><span>Status</span><b>: <%- include('../partials/badge', { s: pesanan.status }) %></b></div>
+          <div><span>Teknisi</span><b>: <%= pesanan.nama_teknisi || 'Belum ditentukan' %></b></div>
+        </div>
+        <% if (pesanan.foto) { %><img class="foto-kerusakan" src="/uploads/<%= pesanan.foto %>" alt="Foto kerusakan"><% } %>
+
+        <h4>Update Status</h4>
+        <form method="POST" action="/admin/pesanan/<%= pesanan.id %>">
+          <label for="status">Status</label>
+          <select id="status" name="status" required>
+            <% [['menunggu','Menunggu'],['dikonfirmasi','Konfirmasi Pesanan'],['proses','Dalam Proses'],['selesai','Selesai'],['batal','Batal']].forEach(function (s) { %>
+              <option value="<%= s[0] %>" <%= pesanan.status === s[0] ? 'selected' : '' %>><%= s[1] %></option>
+            <% }) %>
+          </select>
+          <label for="teknisi_id">Teknisi</label>
+          <select id="teknisi_id" name="teknisi_id">
+            <option value="">Belum ditentukan</option>
+            <% teknisi.forEach(function (t) { %>
+              <option value="<%= t.id %>" <%= String(pesanan.teknisi_id || '') === String(t.id) ? 'selected' : '' %>><%= t.nama %> (<%= t.spesialis %>)</option>
+            <% }) %>
+          </select>
+          <label for="estimasi">Estimasi Selesai</label>
+          <input id="estimasi" type="date" name="estimasi" value="<%= pesanan.estimasi_selesai ? new Date(pesanan.estimasi_selesai).toISOString().slice(0, 10) : '' %>">
+          <button class="btn" type="submit">Simpan Perubahan</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>
