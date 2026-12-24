@@ -1,0 +1,40 @@
+<%- include('../partials/head', { title: 'Riwayat Pesanan', css: ['pesanan.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-pelanggan', { aktif: 'riwayat' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Riwayat Service Saya</h1></header>
+    <section class="isi isi-lebar">
+      <p class="petunjuk">Lihat riwayat pemesanan service Anda.</p>
+      <div class="filter">
+        <% [['semua','Semua'],['proses','Dalam Proses'],['selesai','Selesai'],['batal','Dibatalkan']].forEach(function (f) { %>
+          <a class="pil <%= filter === f[0] ? 'aktif' : '' %>" href="/pesanan/riwayat?filter=<%= f[0] %>"><%= f[1] %></a>
+        <% }) %>
+      </div>
+
+      <% if (!daftar.length) { %><p class="petunjuk">Belum ada pesanan.</p><% } %>
+      <% daftar.forEach(function (o) { %>
+        <div class="kartu-pesanan">
+          <div class="baris-kartu">
+            <div>
+              <b>Pesanan #<%= o.no_pesanan %></b><br>
+              <small>Layanan: <%= o.nama_layanan %> - <%= o.merk_laptop %></small>
+            </div>
+            <div class="kanan">
+              <%- include('../partials/badge', { s: o.status }) %>
+              <a class="btn btn-mini" href="/pesanan/status?no=<%= encodeURIComponent(o.no_pesanan) %>">Detail</a>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+
+      <div class="halaman">
+        <% if (halaman > 1) { %><a href="/pesanan/riwayat?filter=<%= filter %>&hal=<%= halaman - 1 %>">&lt;</a><% } %>
+        <% for (let i = 1; i <= totalHalaman; i++) { %>
+          <a class="<%= i === halaman ? 'aktif' : '' %>" href="/pesanan/riwayat?filter=<%= filter %>&hal=<%= i %>"><%= i %></a>
+        <% } %>
+        <% if (halaman < totalHalaman) { %><a href="/pesanan/riwayat?filter=<%= filter %>&hal=<%= halaman + 1 %>">&gt;</a><% } %>
+      </div>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,51 @@
+<%- include('../partials/head', { title: 'Cek Status', css: ['pesanan.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-pelanggan', { aktif: 'status' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Lacak Status Service</h1></header>
+    <section class="isi isi-lebar">
+      <%- include('../partials/pesan') %>
+      <p class="petunjuk">Masukkan nomor pesanan untuk melacak status service.</p>
+      <form class="cari-no" method="GET" action="/pesanan/status">
+        <input type="text" name="no" placeholder="Masukkan nomor pesanan" value="<%= no %>">
+        <button class="btn" type="submit">Lacak</button>
+      </form>
+      <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+      <% if (pesanan) { %>
+        <% if (pesanan.status === 'batal') { %>
+          <div class="alert alert-error">Pesanan ini dibatalkan.</div>
+        <% } else { %>
+          <div class="timeline">
+            <% ['Diterima', 'Dikonfirmasi', 'Dalam Pengerjaan', 'Selesai'].forEach(function (n, i) { %>
+              <div class="langkah <%= i <= langkah ? 'selesai' : '' %>"><i></i><span><%= n %></span></div>
+            <% }) %>
+          </div>
+        <% } %>
+
+        <div class="kartu-pesanan">
+          <div class="baris-kartu">
+            <div>
+              <b>Pesanan #<%= pesanan.no_pesanan %></b><br>
+              <small><%= pesanan.nama_layanan %> - <%= pesanan.merk_laptop %></small><br>
+              <% if (pesanan.estimasi_selesai) { %>
+                <small>Estimasi Selesai: <%= new Date(pesanan.estimasi_selesai).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) %></small>
+              <% } %>
+            </div>
+            <%- include('../partials/badge', { s: pesanan.status }) %>
+          </div>
+          <details>
+            <summary>Detail Pesanan</summary>
+            <p>Deskripsi: <%= pesanan.deskripsi %></p>
+            <p>Teknisi: <%= pesanan.nama_teknisi || 'Belum ditentukan' %></p>
+            <p>Harga: Rp <%= Number(pesanan.harga).toLocaleString('id-ID') %></p>
+            <% if (pesanan.foto) { %><img class="foto-kerusakan" src="/uploads/<%= pesanan.foto %>" alt="Foto kerusakan"> <% } %>
+          </details>
+        </div>
+      <% } else if (!error) { %>
+        <p class="petunjuk">Belum ada pesanan.</p>
+      <% } %>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,47 @@
+<%- include('../partials/head', { title: 'Pemesanan Servis', css: ['pesanan.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-pelanggan', { aktif: 'pesanan' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Pemesanan Servis</h1></header>
+    <section class="isi isi-lebar">
+      <p class="petunjuk">Isi formulir berikut untuk melakukan pemesanan.</p>
+      <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <form class="form-pesan" method="POST" action="/pesanan/baru" enctype="multipart/form-data">
+        <label for="merk">Merk Laptop</label>
+        <input id="merk" type="text" name="merk" placeholder="Masukkan merk laptop Anda" value="<%= data.merk || '' %>" required>
+
+        <label for="service_id">Pilih Layanan</label>
+        <select id="service_id" name="service_id" required>
+          <option value="">Pilih layanan yang Anda pesan</option>
+          <% layanan.forEach(function (l) { %>
+            <option value="<%= l.id %>" <%= String(data.service_id) === String(l.id) ? 'selected' : '' %>>
+              <%= l.nama_layanan %> (Rp <%= Number(l.harga).toLocaleString('id-ID') %>)
+            </option>
+          <% }) %>
+        </select>
+
+        <label for="deskripsi">Deskripsi Masalah</label>
+        <textarea id="deskripsi" name="deskripsi" rows="4" placeholder="Jelaskan masalah pada laptop Anda" required><%= data.deskripsi || '' %></textarea>
+
+        <label>Upload Foto Kerusakan (Opsional)</label>
+        <label class="upload" for="foto">
+          <span>⬆</span>
+          <small id="namaFile">Klik untuk upload foto (maksimal 2 MB)</small>
+        </label>
+        <input type="file" id="foto" name="foto" accept="image/png,image/jpeg,image/webp" hidden>
+
+        <div class="aksi-form">
+          <a class="btn btn-batal-link" href="/pelanggan/dashboard">Batal</a>
+          <button class="btn btn-putih" type="submit">Kirim Pesanan</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+<script>
+  document.getElementById('foto').addEventListener('change', function () {
+    document.getElementById('namaFile').textContent =
+      this.files[0] ? this.files[0].name : 'Klik untuk upload foto (maksimal 2 MB)';
+  });
+</script>
+<%- include('../partials/footer') %>
