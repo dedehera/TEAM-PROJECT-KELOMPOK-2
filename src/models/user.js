@@ -41,3 +41,11 @@ exports.cariToken = async (token) => {
 
 exports.hapusToken = (token) =>
   db.query('DELETE FROM reset_password WHERE token = ?', [token]);
+
+exports.semuaPelanggan = async (q) => {
+  let sql = "SELECT id, nama, email, no_hp FROM users WHERE role = 'pelanggan'";
+  const p = [];
+  if (q) { sql += ' AND (nama LIKE ? OR email LIKE ?)'; p.push('%' + q + '%', '%' + q + '%'); }
+  const [r] = await db.query(sql + ' ORDER BY id', p);
+  return r;
+};

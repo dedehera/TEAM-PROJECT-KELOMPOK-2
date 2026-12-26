@@ -1,0 +1,44 @@
+<%- include('../partials/head', { title: 'Pembayaran', css: ['pesanan.css', 'pembayaran.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-pelanggan', { aktif: 'pembayaran' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Pembayaran</h1></header>
+    <section class="isi isi-lebar">
+      <%- include('../partials/pesan') %>
+      <p class="petunjuk">Lakukan pembayaran setelah proses servis selesai</p>
+      <form class="cari-no" method="GET" action="/pembayaran">
+        <input type="text" name="no" placeholder="Masukkan No.Pesanan" value="<%= no %>">
+        <button class="btn" type="submit">Lacak</button>
+      </form>
+      <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+      <% if (pesanan) { %>
+        <div class="kartu-pesanan">
+          <div class="baris-kartu">
+            <div><b>Pesanan #<%= pesanan.no_pesanan %></b><br><small>Deskripsi: <%= pesanan.nama_layanan %></small></div>
+            <%- include('../partials/badge', { s: pesanan.status }) %>
+          </div>
+          <div class="total"><span>Total Pembayaran</span><b>Rp <%= Number(pesanan.harga).toLocaleString('id-ID') %></b></div>
+        </div>
+
+        <% if (pesanan.status !== 'selesai') { %>
+          <div class="alert alert-error">Servis belum selesai, pembayaran belum bisa dilakukan.</div>
+        <% } else if (bayar) { %>
+          <div class="alert alert-ok">Pembayaran sudah dikirim. Status: <b><%= bayar.status %></b></div>
+        <% } else { %>
+          <form method="POST" action="/pembayaran">
+            <input type="hidden" name="no" value="<%= pesanan.no_pesanan %>">
+            <h4>Metode Pembayaran</h4>
+            <label class="metode"><input type="radio" name="metode" value="transfer" checked> Transfer Bank (BCA, BRI)</label>
+            <label class="metode"><input type="radio" name="metode" value="ewallet"> E-Wallet (GoPay, DANA)</label>
+            <label class="metode"><input type="radio" name="metode" value="qris"> QRIS</label>
+            <button class="btn btn-penuh" type="submit">Konfirmasi Pembayaran</button>
+          </form>
+        <% } %>
+      <% } else if (!error) { %>
+        <p class="petunjuk">Belum ada pesanan yang selesai.</p>
+      <% } %>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>

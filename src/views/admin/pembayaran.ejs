@@ -1,0 +1,35 @@
+<%- include('../partials/head', { title: 'Verifikasi Pembayaran', css: ['pesanan.css', 'pembayaran.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-admin', { aktif: 'pembayaran' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Verifikasi Pembayaran</h1></header>
+    <section class="isi isi-lebar">
+      <%- include('../partials/pesan') %>
+      <div class="kartu-tabel">
+        <table class="tabel">
+          <thead><tr><th>No Pesanan</th><th>Nominal Transfer</th><th>Metode</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+            <% if (!daftar.length) { %><tr><td colspan="5">Belum ada pembayaran</td></tr><% } %>
+            <% daftar.forEach(function (p) { %>
+              <tr>
+                <td>#<%= p.no_pesanan %></td>
+                <td>Rp <%= Number(p.nominal).toLocaleString('id-ID') %></td>
+                <td><%= p.metode %></td>
+                <td><span class="badge p-<%= p.status %>"><%= p.status %></span></td>
+                <td>
+                  <% if (p.status === 'menunggu') { %>
+                    <form method="POST" action="/admin/pembayaran/<%= p.id %>" style="display:inline">
+                      <button class="btn btn-mini" name="status" value="berhasil">Verifikasi</button>
+                      <button class="btn btn-mini btn-merah" name="status" value="ditolak">Tolak</button>
+                    </form>
+                  <% } else { %>Selesai<% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>
