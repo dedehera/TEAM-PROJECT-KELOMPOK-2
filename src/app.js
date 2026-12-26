@@ -36,8 +36,9 @@ app.use('/', require('./routes/auth'));
 app.use('/pelanggan', require('./routes/pengaturan'));
 app.use('/layanan', require('./routes/layanan'));
 app.use('/pesanan', require('./routes/pesanan'));
-app.use('/admin/pesanan', require('./routes/adminPesanan'));
 app.use('/pembayaran', require('./routes/pembayaran'));
+app.use('/admin/pesanan', require('./routes/adminPesanan'));
+app.use('/admin/pembayaran', require('./routes/adminPembayaran'));
 app.use('/admin', require('./routes/pengaturan'));
 app.use('/admin', require('./routes/admin'));
 app.use((req, res) => {
