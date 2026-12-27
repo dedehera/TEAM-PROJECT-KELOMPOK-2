@@ -33,11 +33,13 @@ app.use((req, res, next) => {
 // Semua route didaftarkan di sini (JANGAN diedit anggota lain)
 app.use('/', require('./routes/publik'));
 app.use('/', require('./routes/auth'));
+app.use('/pelanggan', require('./routes/dashboardPelanggan'));
 app.use('/pelanggan', require('./routes/pengaturan'));
 app.use('/layanan', require('./routes/layanan'));
 app.use('/pesanan', require('./routes/pesanan'));
 app.use('/admin/pesanan', require('./routes/adminPesanan'));
 app.use('/pembayaran', require('./routes/pembayaran'));
+app.use('/admin/layanan', require('./routes/adminLayanan'));
 app.use('/admin', require('./routes/pengaturan'));
 app.use('/admin', require('./routes/admin'));
 app.use((req, res) => {
