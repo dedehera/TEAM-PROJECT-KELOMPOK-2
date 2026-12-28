@@ -1,1 +1,3 @@
 # PROYEK TIM KELOMPOK 2
+Nama : Rizwan Maulana
+NIM : 10224083
