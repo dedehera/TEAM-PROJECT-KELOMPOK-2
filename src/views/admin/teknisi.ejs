@@ -1,0 +1,20 @@
+<%- include('../partials/head', { title: 'Data Teknisi', css: ['pesanan.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-admin', { aktif: 'teknisi' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Data Teknisi</h1></header>
+    <section class="isi isi-lebar">
+      <div class="kartu-tabel">
+        <table class="tabel">
+          <thead><tr><th>No</th><th>Nama</th><th>Spesialis</th><th>No Hp</th></tr></thead>
+          <tbody>
+            <% daftar.forEach(function (t, i) { %>
+              <tr><td><%= i + 1 %></td><td><%= t.nama %></td><td><%= t.spesialis %></td><td><%= t.no_hp %></td></tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>

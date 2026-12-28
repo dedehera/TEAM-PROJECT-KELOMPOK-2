@@ -1,0 +1,32 @@
+<%- include('../partials/head', { title: 'Dashboard Admin', css: ['pesanan.css', 'pembayaran.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-admin', { aktif: 'dashboard' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Dashboard Admin</h1></header>
+    <section class="isi isi-lebar">
+      <p class="petunjuk">Selamat datang, Admin!!</p>
+      <div class="statistik">
+        <div class="stat"><b><%= jumlahPesanan %></b><span>Pesanan</span></div>
+        <div class="stat"><b><%= jumlahTeknisi %></b><span>Teknisi</span></div>
+        <div class="stat"><b>Rp <%= Number(totalPenjualan).toLocaleString('id-ID') %></b><span>Total Penjualan</span></div>
+      </div>
+      <div class="baris-judul"><h3>Pesanan Terbaru</h3><a class="lupa" href="/admin/pesanan">Lihat Semua →</a></div>
+      <div class="kartu-tabel">
+        <table class="tabel">
+          <thead><tr><th>No</th><th>Pelanggan</th><th>Layanan</th><th>Status</th><th>Tanggal</th></tr></thead>
+          <tbody>
+            <% if (!terbaru.length) { %><tr><td colspan="5">Belum ada pesanan</td></tr><% } %>
+            <% terbaru.forEach(function (o) { %>
+              <tr>
+                <td>#<%= o.no_pesanan %></td><td><%= o.nama_pelanggan %></td><td><%= o.nama_layanan %></td>
+                <td><%- include('../partials/badge', { s: o.status }) %></td>
+                <td><%= new Date(o.tanggal).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>

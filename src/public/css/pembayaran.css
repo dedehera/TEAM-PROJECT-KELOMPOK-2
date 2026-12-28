@@ -1,0 +1,12 @@
+.total { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--garis); }
+.metode { display: block; padding: 10px 14px; border: 1px solid var(--garis); border-radius: 6px; margin: 8px 0; background: var(--kartu); cursor: pointer; }
+.metode input { width: auto; margin: 0 8px 0 0; }
+.p-menunggu { background: #f5b400; color: #222; }
+.p-berhasil { background: #2e9e4f; }
+.p-ditolak { background: #e5372b; }
+.btn-merah { background: #e5372b; }
+.statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+.stat { background: var(--kartu); border-radius: 10px; padding: 18px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,.1); }
+.stat b { display: block; font-size: 22px; color: var(--biru); }
+.stat span { font-size: 13px; color: var(--teks-pudar); }
+@media (max-width: 768px) { .statistik { grid-template-columns: 1fr; } }

@@ -1,0 +1,25 @@
+<%- include('../partials/head', { title: 'Data Pelanggan', css: ['pesanan.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-admin', { aktif: 'pelanggan' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Data Pelanggan</h1></header>
+    <section class="isi isi-lebar">
+      <form class="cari-no" method="GET" action="/admin/pelanggan">
+        <input type="text" name="q" placeholder="Cari pelanggan..." value="<%= q %>">
+        <button class="btn" type="submit">Cari</button>
+      </form>
+      <div class="kartu-tabel">
+        <table class="tabel">
+          <thead><tr><th>No</th><th>Nama</th><th>Email</th><th>No Hp</th></tr></thead>
+          <tbody>
+            <% if (!daftar.length) { %><tr><td colspan="4">Belum ada pelanggan</td></tr><% } %>
+            <% daftar.forEach(function (u, i) { %>
+              <tr><td><%= i + 1 %></td><td><%= u.nama %></td><td><%= u.email %></td><td><%= u.no_hp || '-' %></td></tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>
