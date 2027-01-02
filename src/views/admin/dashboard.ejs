@@ -5,26 +5,47 @@
     <header class="topbar"><h1>Dashboard Admin</h1></header>
     <section class="isi isi-lebar">
       <p class="petunjuk">Selamat datang, Admin!!</p>
-      <div class="statistik">
-        <div class="stat"><b><%= jumlahPesanan %></b><span>Pesanan</span></div>
-        <div class="stat"><b><%= jumlahTeknisi %></b><span>Teknisi</span></div>
-        <div class="stat"><b>Rp <%= Number(totalPenjualan).toLocaleString('id-ID') %></b><span>Total Penjualan</span></div>
+
+      <div class="kotak-stat">
+        <div class="stat-item">
+          <svg viewBox="0 0 24 24" width="46" height="46" fill="#0b6be6"><path d="M6 7V6a6 6 0 0 1 12 0v1h2.2l.8 14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1l.8-14zm2 0h8V6a4 4 0 0 0-8 0zm1.5 3.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm5 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+          <b><%= jumlahPesanan %></b>
+          <span>Pesanan</span>
+        </div>
+        <div class="stat-item">
+          <svg viewBox="0 0 24 24" width="46" height="46" fill="#0b6be6"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v3z"/><rect x="8" y="15" width="8" height="4" rx="1" fill="#fff"/></svg>
+          <b><%= jumlahTeknisi %></b>
+          <span>Teknisi</span>
+        </div>
+        <div class="stat-item">
+          <svg viewBox="0 0 24 24" width="46" height="46"><circle cx="12" cy="12" r="11" fill="#0b6be6"/><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Arial">$</text></svg>
+          <b>Rp.<%= Number(totalPenjualan).toLocaleString('id-ID') %></b>
+          <span>Total Penjualan</span>
+        </div>
       </div>
-      <div class="baris-judul"><h3>Pesanan Terbaru</h3><a class="lupa" href="/admin/pesanan">Lihat Semua →</a></div>
-      <div class="kartu-tabel">
-        <table class="tabel">
-          <thead><tr><th>No</th><th>Pelanggan</th><th>Layanan</th><th>Status</th><th>Tanggal</th></tr></thead>
-          <tbody>
-            <% if (!terbaru.length) { %><tr><td colspan="5">Belum ada pesanan</td></tr><% } %>
-            <% terbaru.forEach(function (o) { %>
-              <tr>
-                <td>#<%= o.no_pesanan %></td><td><%= o.nama_pelanggan %></td><td><%= o.nama_layanan %></td>
-                <td><%- include('../partials/badge', { s: o.status }) %></td>
-                <td><%= new Date(o.tanggal).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) %></td>
-              </tr>
-            <% }) %>
-          </tbody>
-        </table>
+
+      <div class="kotak-terbaru">
+        <div class="baris-judul">
+          <h3>Pesanan Terbaru</h3>
+          <a class="lupa" href="/admin/pesanan">Lihat Semua →</a>
+        </div>
+        <div class="tabel-terbaru">
+          <table>
+            <thead><tr><th>No</th><th>Pelanggan</th><th>Layanan</th><th>Status</th><th>Tanggal</th></tr></thead>
+            <tbody>
+              <% if (!terbaru.length) { %><tr><td colspan="5">Belum ada pesanan</td></tr><% } %>
+              <% terbaru.forEach(function (o) { %>
+                <tr>
+                  <td>#<%= o.no_pesanan %></td>
+                  <td><%= o.nama_pelanggan %></td>
+                  <td><%= o.nama_layanan %></td>
+                  <td><%- include('../partials/badge', { s: o.status }) %></td>
+                  <td><%= new Date(o.tanggal).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
