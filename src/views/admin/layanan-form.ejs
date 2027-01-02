@@ -1,33 +1,22 @@
-<%- include('../partials/head', { title: judul }) %>
+<%- include('../partials/head', { title: judul, css: ['pesanan.css'] }) %>
 <div class="app">
   <%- include('../partials/sidebar-admin', { aktif: 'layanan' }) %>
   <main class="konten latar-biru">
-    <header class="topbar"><h1><%= judul %></h1></header>
+    <header class="topbar"><h1>Kelola Layanan</h1></header>
     <section class="isi isi-lebar">
-      <p class="petunjuk">Isi form di bawah untuk <%= judul === 'Tambah Layanan' ? 'menambahkan' : 'mengubah' %> layanan.</p>
-
-      <% if (error) { %>
-        <div class="alert alert-danger"><%= error %></div>
-      <% } %>
-
-      <form action="<%= aksi %>" method="POST" class="form-kartu">
-        <div class="form-grup">
-          <label for="nama">Nama Layanan</label>
-          <input type="text" id="nama" name="nama" value="<%= data.nama || '' %>" required>
-        </div>
-
-        <div class="form-grup">
-          <label for="harga">Harga (Rp)</label>
-          <input type="number" id="harga" name="harga" value="<%= data.harga || '' %>" min="1" required>
-        </div>
-
-        <div class="form-aksi">
-          <button type="submit" class="btn">Simpan</button>
-          <a href="/admin/layanan" class="btn btn-batal">Batal</a>
+      <h3><%= judul %></h3>
+      <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <form class="form-pesan" method="POST" action="<%= aksi %>">
+        <label>Nama Layanan</label>
+        <input type="text" name="nama" placeholder="Masukkan nama layanan" value="<%= data.nama || '' %>" required>
+        <label>Harga</label>
+        <input type="number" name="harga" min="1" placeholder="Masukkan harga" value="<%= data.harga || '' %>" required>
+        <div class="aksi-form">
+          <a class="btn btn-batal-link btn-putih" href="/admin/layanan">Batal</a>
+          <button class="btn" type="submit">Simpan</button>
         </div>
       </form>
     </section>
   </main>
 </div>
-</body>
-</html>
+<%- include('../partials/footer') %>

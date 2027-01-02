@@ -1,0 +1,17 @@
+<%- include('../partials/head', { title: 'Beranda', css: ['publik.css'] }) %>
+<%- include('../partials/navbar', { aktif: 'beranda' }) %>
+<section class="hero">
+  <div class="hero-teks">
+    <h1>Service Laptop<br>Profesional &amp; Terpercaya</h1>
+    <p>Solusi cepat, harga transparan,<br>dan bergaransi.</p>
+    <a class="btn btn-besar" href="/login">Pesan Sekarang →</a>
+  </div>
+  <img class="hero-img" src="/img/laptop.png" alt="" onerror="this.style.display='none'">
+</section>
+<section class="keunggulan">
+  <div class="unggul"><span>⚡</span><b>Proses Cepat</b></div>
+  <div class="unggul"><span>✔</span><b>Bergaransi</b></div>
+  <div class="unggul"><span>🎧</span><b>Teknisi Profesional</b></div>
+  <div class="unggul"><span>👍</span><b>Harga Transparan</b></div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,12 @@
+<% const a = typeof aktif !== 'undefined' ? aktif : ''; %>
+<nav class="navbar">
+  <a class="brand" href="/">💻 Laptop Service</a>
+  <div class="nav-menu">
+    <a href="/" class="<%= a === 'beranda' ? 'aktif' : '' %>">Beranda</a>
+    <a href="/layanan-kami" class="<%= a === 'layanan' ? 'aktif' : '' %>">Layanan</a>
+    <a href="/tentang" class="<%= a === 'tentang' ? 'aktif' : '' %>">Tentang</a>
+    <a href="/kontak" class="<%= a === 'kontak' ? 'aktif' : '' %>">Kontak</a>
+    <a href="/login" class="btn-kecil btn-terang">Login</a>
+    <a href="/daftar" class="btn-kecil">DAFTAR</a>
+  </div>
+</nav>

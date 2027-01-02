@@ -1,10 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const Service = require('../models/service');
+const ctrl = require('../controllers/layanan');
+const { harusLogin } = require('../middleware/auth');
 
-router.get('/', async (req, res) => {
-  const layanan = await Service.semua();
-  res.render('pelanggan/dashboard', { layanan });
-});
+router.get('/dashboard', harusLogin, ctrl.dashboard);
 
 module.exports = router;
