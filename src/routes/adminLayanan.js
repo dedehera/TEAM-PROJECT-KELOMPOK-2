@@ -1,19 +1,13 @@
 const express = require('express');
 const router = express.Router();
-const layananCtrl = require('../controllers/layanan');
+const ctrl = require('../controllers/layanan');
+const { harusAdmin } = require('../middleware/auth');
 
-// Halaman daftar layanan (admin)
-router.get('/', layananCtrl.adminDaftar);
-
-// Halaman form tambah
-router.get('/tambah', layananCtrl.formTambah);
-router.post('/tambah', layananCtrl.simpanTambah);
-
-// Halaman form edit
-router.get('/:id/edit', layananCtrl.formEdit);
-router.post('/:id/edit', layananCtrl.simpanEdit);
-
-// Hapus layanan
-router.post('/:id/hapus', layananCtrl.hapus);
+router.get('/', harusAdmin, ctrl.adminDaftar);
+router.get('/tambah', harusAdmin, ctrl.formTambah);
+router.post('/tambah', harusAdmin, ctrl.simpanTambah);
+router.get('/:id/edit', harusAdmin, ctrl.formEdit);
+router.post('/:id/edit', harusAdmin, ctrl.simpanEdit);
+router.post('/:id/hapus', harusAdmin, ctrl.hapus);
 
 module.exports = router;

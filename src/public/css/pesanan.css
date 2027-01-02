@@ -79,3 +79,9 @@ select, textarea, input[type=date] {
   .info-pesanan div { flex-direction: column; gap: 2px; }
   .info-pesanan span { width: auto; }
 }
+
+input[type=number] {
+  width: 100%; padding: 11px 12px; margin: 6px 0 14px; border: 1px solid var(--garis);
+  border-radius: 4px; background: var(--kartu); color: var(--teks); font: inherit; font-size: 14px;
+}
+.btn-merah { background: #e5372b; }

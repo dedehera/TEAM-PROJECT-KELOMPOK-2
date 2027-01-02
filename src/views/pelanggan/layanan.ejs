@@ -1,0 +1,20 @@
+<%- include('../partials/head', { title: 'Layanan', css: ['publik.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-pelanggan', { aktif: 'layanan' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Layanan Kami</h1></header>
+    <section class="isi isi-lebar">
+      <div class="grid-layanan">
+        <% layanan.forEach(function (l) { %>
+          <div class="kartu-layanan">
+            <b><%= l.nama_layanan %></b>
+            <small>Mulai dari</small>
+            <strong>Rp <%= Number(l.harga).toLocaleString('id-ID') %></strong>
+          </div>
+        <% }) %>
+      </div>
+      <p style="text-align:center;margin-top:18px"><a class="btn" href="/pesanan/baru">Pesan Service</a></p>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>

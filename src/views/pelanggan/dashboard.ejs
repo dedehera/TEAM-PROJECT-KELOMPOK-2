@@ -1,0 +1,23 @@
+<%- include('../partials/head', { title: 'Dashboard', css: ['publik.css'] }) %>
+<div class="app">
+  <%- include('../partials/sidebar-pelanggan', { aktif: 'dashboard' }) %>
+  <main class="konten latar-biru">
+    <header class="topbar"><h1>Dashboard</h1></header>
+    <section class="isi isi-lebar">
+      <div class="hero hero-kecil">
+        <div class="hero-teks">
+          <h2>Service Laptop<br>Profesional &amp; Terpercaya</h2>
+          <p>Solusi cepat, harga transparan, dan bergaransi.</p>
+        </div>
+        <img class="hero-img" src="/img/laptop.png" alt="" onerror="this.style.display='none'">
+      </div>
+      <div class="baris-judul"><h3>Layanan Kami</h3><a href="/layanan" class="lupa">Lihat Semua →</a></div>
+      <div class="keunggulan keunggulan-kecil">
+        <div class="unggul"><span>✔</span><b>Bergaransi</b></div>
+        <div class="unggul"><span>🎧</span><b>Teknisi Profesional</b></div>
+        <div class="unggul"><span>⚡</span><b>Proses Cepat</b></div>
+      </div>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>

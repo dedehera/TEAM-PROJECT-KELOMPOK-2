@@ -1,30 +1,29 @@
-<%- include('../partials/head', { title: 'Kelola Layanan' }) %>
+<%- include('../partials/head', { title: 'Kelola Layanan', css: ['pesanan.css', 'publik.css', 'pembayaran.css'] }) %>
 <div class="app">
   <%- include('../partials/sidebar-admin', { aktif: 'layanan' }) %>
   <main class="konten latar-biru">
     <header class="topbar"><h1>Kelola Layanan</h1></header>
     <section class="isi isi-lebar">
-      <p class="petunjuk">Daftar layanan yang tersedia.</p>
       <%- include('../partials/pesan') %>
-
-      <a class="btn" href="/admin/layanan/tambah">+ Tambah Layanan</a>
-
+      <div class="baris-judul">
+        <h3>Daftar layanan jasa servis</h3>
+        <a class="btn btn-mini" href="/admin/layanan/tambah">+ Tambah layanan</a>
+      </div>
       <div class="kartu-tabel">
         <table class="tabel">
           <thead><tr><th>No</th><th>Nama Layanan</th><th>Harga</th><th>Aksi</th></tr></thead>
           <tbody>
-            <% if (!daftar.length) { %>
-              <tr><td colspan="4">Belum ada layanan.</td></tr>
-            <% } %>
-            <% daftar.forEach(function (o, i) { %>
+            <% if (!daftar.length) { %><tr><td colspan="4">Belum ada layanan</td></tr><% } %>
+            <% daftar.forEach(function (l, i) { %>
               <tr>
                 <td><%= i + 1 %></td>
-                <td><%= o.nama_layanan %></td>
-                <td>Rp <%= Number(o.harga).toLocaleString('id-ID') %></td>
+                <td><%= l.nama_layanan %></td>
+                <td>Rp <%= Number(l.harga).toLocaleString('id-ID') %></td>
                 <td>
-                  <a class="btn btn-mini" href="/admin/layanan/<%= o.id %>/edit">Edit</a>
-                  <form action="/admin/layanan/<%= o.id %>/hapus" method="POST" style="display:inline" onsubmit="return confirm('Hapus layanan ini?')">
-                    <button class="btn btn-mini" type="submit">Hapus</button>
+                  <a class="btn btn-mini" href="/admin/layanan/<%= l.id %>/edit">Edit</a>
+                  <form method="POST" action="/admin/layanan/<%= l.id %>/hapus" style="display:inline"
+                        onsubmit="return confirm('Hapus layanan ini?')">
+                    <button class="btn btn-mini btn-merah" type="submit">Hapus</button>
                   </form>
                 </td>
               </tr>
@@ -35,5 +34,4 @@
     </section>
   </main>
 </div>
-</body>
-</html>
+<%- include('../partials/footer') %>
